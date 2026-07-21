@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew.bat --stop)",
+      "Bash(tasklist //FI \"IMAGENAME eq java.exe\" //NH)"
+    ]
+  }
+}

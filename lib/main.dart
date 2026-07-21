@@ -1,51 +1,53 @@
+// lib/main.dart — STATUS AKHIR HARI 2
 import 'package:flutter/material.dart';
 
+import 'models/programme.dart';
+import 'screens/home_screen.dart';
+import 'theme.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(const EttMobileApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class EttMobileApp extends StatelessWidget {
+  const EttMobileApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'eTT Mobile',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('eTT Mobile')),
-        body: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: Colors.grey.shade300),
+      theme: KptTheme.light, // tema navy + emas
+      home: const HomeScreen(), // skrin kekal aplikasi
+    );
+  }
+}
+
+// ── Rujukan Hari 1 + Latihan 1 ──────────────────────────────────
+// Kelas di bawah tidak lagi dipaparkan (HomeScreen menggantikan
+// home:), tetapi dikekalkan sebagai rujukan latihan terdahulu.
+
+// ── 1.3 — Ringkasan program DENGAN Expanded (overflow selesai) ──
+class ProgrammeSummaryRow extends StatelessWidget {
+  const ProgrammeSummaryRow({super.key, required this.programme});
+
+  final Programme programme;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              programme.universityName,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
-              Text(
-                '🇪🇬  Universiti Al-Azhar',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1A2B5C),
-                ),
-              ),
-              SizedBox(height: 4),
-              Text(
-                'Kaherah (Cairo), Mesir',
-                style: TextStyle(color: Colors.grey),
-              ),
-              SizedBox(height: 12),
-              Text('Bidang: Perubatan (Medicine)'),
-              SizedBox(height: 4),
-              Text('Anggaran yuran: RM23,000/tahun (ilustrasi)'),
-              SizedBox(height: 4),
-              Text('Kuota (ilustrasi): 40 tempat · Pengambilan: September'),
-            ],
-          ),
-        ),
+          Text(' — ${programme.city}, ${programme.countryLabel}'),
+        ],
       ),
     );
   }
