@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'models/programme.dart';
 import 'screens/home_screen.dart';
 import 'theme.dart';
+import '../screens/programme_detail_screen.dart';
 
 void main() {
   runApp(const EttMobileApp());
@@ -19,6 +20,15 @@ class EttMobileApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: KptTheme.light, // tema navy + emas
       home: const HomeScreen(), // skrin kekal aplikasi
+      onGenerateRoute: (settings) {
+        if (settings.name == '/detail') {
+          final programme = settings.arguments as Programme;
+          return MaterialPageRoute(
+            builder: (_) => ProgrammeDetailScreen(programme: programme),
+          );
+        }
+        return null; // laluan tidak dikenali
+      },
     );
   }
 }
