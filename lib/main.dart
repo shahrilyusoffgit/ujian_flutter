@@ -5,6 +5,7 @@ import 'models/programme.dart';
 import 'screens/home_screen.dart';
 import 'theme.dart';
 import '../screens/programme_detail_screen.dart';
+import 'widgets/lifecycle_demo.dart';
 
 void main() {
   runApp(const EttMobileApp());
@@ -25,6 +26,15 @@ class EttMobileApp extends StatelessWidget {
           final programme = settings.arguments as Programme;
           return MaterialPageRoute(
             builder: (_) => ProgrammeDetailScreen(programme: programme),
+          );
+        }
+        // Latihan 6 — laluan ujian untuk demo kitaran hayat
+        if (settings.name == '/lifecycle') {
+          return MaterialPageRoute(
+            builder: (_) => Scaffold(
+              appBar: AppBar(title: const Text('Demo Kitaran Hayat')),
+              body: const Center(child: LifecycleDemo()),
+            ),
           );
         }
         return null; // laluan tidak dikenali
