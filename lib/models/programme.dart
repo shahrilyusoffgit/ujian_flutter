@@ -24,6 +24,7 @@ enum StudyLevel {
     StudyLevel.bachelor => 'Ijazah Sarjana Muda',
   };
 
+  // ── 3.1 — fromString: String → enum ───────────────────
   static StudyLevel fromString(String value) {
     return StudyLevel.values.firstWhere(
       (s) => s.name == value,
@@ -109,6 +110,25 @@ class Programme {
     required this.quotaSeats,
   });
 
+  // ── 3.2 — Rangka fromJson (placeholder dahulu) ────────
+  factory Programme.fromJson(Map<String, dynamic> json) {
+    return Programme(
+      id: json['id'] as String,
+      universityName: json['universityName'] as String,
+      country: json['country'] as String,
+      // ── 3.3 — Baki medan, daripada json sebenar ─────────
+      city: json['city'] as String,
+      fieldOfStudy: json['fieldOfStudy'] as String,
+      studyLevel: StudyLevel.fromString(json['studyLevel'] as String),
+      category: EntryCategory.fromString(json['category'] as String),
+      estimatedAnnualCostMyr: (json['estimatedAnnualCostMyr'] as num)
+          .toDouble(),
+      intakeMonth: json['intakeMonth'] as String,
+      recognitionNote: json['recognitionNote'] as String,
+      quotaSeats: json['quotaSeats'] as int,
+    );
+  }
+
   /// Emoji bendera negara — nilai terbitan (derived), tiada dalam JSON.
   String get flagEmoji => switch (country) {
     'Egypt' => '🇪🇬',
@@ -124,22 +144,22 @@ class Programme {
   };
 
   /// Bina objek daripada JSON (guna bila sambung REST API — SESI 6 & 7).
-  factory Programme.fromJson(Map<String, dynamic> json) {
-    return Programme(
-      id: json['id'] as String,
-      universityName: json['universityName'] as String,
-      country: json['country'] as String,
-      city: json['city'] as String,
-      fieldOfStudy: json['fieldOfStudy'] as String,
-      studyLevel: StudyLevel.fromString(json['studyLevel'] as String),
-      category: EntryCategory.fromString(json['category'] as String),
-      estimatedAnnualCostMyr: (json['estimatedAnnualCostMyr'] as num)
-          .toDouble(),
-      intakeMonth: json['intakeMonth'] as String,
-      recognitionNote: json['recognitionNote'] as String,
-      quotaSeats: json['quotaSeats'] as int,
-    );
-  }
+  // factory Programme.fromJson(Map<String, dynamic> json) {
+  //   return Programme(
+  //     id: json['id'] as String,
+  //     universityName: json['universityName'] as String,
+  //     country: json['country'] as String,
+  //     city: json['city'] as String,
+  //     fieldOfStudy: json['fieldOfStudy'] as String,
+  //     studyLevel: StudyLevel.fromString(json['studyLevel'] as String),
+  //     category: EntryCategory.fromString(json['category'] as String),
+  //     estimatedAnnualCostMyr: (json['estimatedAnnualCostMyr'] as num)
+  //         .toDouble(),
+  //     intakeMonth: json['intakeMonth'] as String,
+  //     recognitionNote: json['recognitionNote'] as String,
+  //     quotaSeats: json['quotaSeats'] as int,
+  //   );
+  // }
 
   Map<String, dynamic> toJson() => {
     'id': id,

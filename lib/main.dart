@@ -2,10 +2,11 @@
 import 'package:flutter/material.dart';
 
 import 'models/programme.dart';
-import 'screens/home_screen.dart';
+// import 'screens/home_screen.dart';
 import 'theme.dart';
 import '../screens/programme_detail_screen.dart';
 import 'widgets/lifecycle_demo.dart';
+import 'screens/lab_hari4_screen.dart';
 
 void main() {
   runApp(const EttMobileApp());
@@ -20,7 +21,8 @@ class EttMobileApp extends StatelessWidget {
       title: 'eTT Mobile',
       debugShowCheckedModeBanner: false,
       theme: KptTheme.light, // tema navy + emas
-      home: const HomeScreen(), // skrin kekal aplikasi
+      // home: const HomeScreen(), // skrin kekal aplikasi
+      home: const LabHari4Screen(), // skrin kekal aplikasi
       onGenerateRoute: (settings) {
         if (settings.name == '/detail') {
           final programme = settings.arguments as Programme;
